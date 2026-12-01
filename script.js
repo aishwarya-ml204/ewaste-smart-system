@@ -1,591 +1,156 @@
 
-/* ==========================================
-   ECODROP - SMART E-WASTE COLLECTION GUIDE
-   Complete JavaScript Code
-========================================== */
-
-
-/* ==========================================
-   1. INITIALIZATION
-========================================== */
-
 document.addEventListener("DOMContentLoaded", function () {
 
     console.log("EcoDrop JavaScript loaded successfully!");
 
-    initializeNavigation();
-    initializeWasteForm();
-    initializeMap();
+    const form = document.getElementById("wasteForm");
+    const result = document.getElementById("result");
 
-});
-
-
-/* ==========================================
-   2. NAVIGATION
-========================================== */
-
-function initializeNavigation() {
-
-    const sidebar = document.querySelector(".sidebar");
-    const menuToggle = document.querySelector(".menu-toggle");
-
-    // Mobile menu toggle
-    if (menuToggle && sidebar) {
-
-        menuToggle.addEventListener("click", function () {
-
-            sidebar.classList.toggle("show");
-
-        });
-
-    }
-
-    // Navigation links
-    const navigationLinks = document.querySelectorAll(
-        ".sidebar-menu a, .mobile-bottom-nav a"
-    );
-
-    navigationLinks.forEach(function (link) {
-
-        link.addEventListener("click", function (event) {
-
-            const target = link.getAttribute("href");
-
-            if (target && target.startsWith("#")) {
-
-                const sectionId = target.substring(1);
-
-                const section = document.getElementById(sectionId);
-
-                if (section) {
-
-                    event.preventDefault();
-
-                    showSection(sectionId);
-
-                    // Update active navigation
-                    navigationLinks.forEach(function (item) {
-
-                        item.classList.remove("active");
-
-                    });
-
-                    document.querySelectorAll(
-                        'a[href="' + target + '"]'
-                    ).forEach(function (item) {
-
-                        item.classList.add("active");
-
-                    });
-
-                    if (sidebar) {
-                        sidebar.classList.remove("show");
-                    }
-
-                }
-
-            }
-
-        });
-
-    });
-
-}
-
-
-/* ==========================================
-   3. SHOW AND HIDE SECTIONS
-========================================== */
-
-function showSection(sectionId) {
-
-    const sections = document.querySelectorAll(".page-section");
-
-    sections.forEach(function (section) {
-
-        section.classList.remove("active");
-
-    });
-
-    const selectedSection = document.getElementById(sectionId);
-
-    if (selectedSection) {
-
-        selectedSection.classList.add("active");
-
-        window.scrollTo({
-            top: 0,
-            behavior: "smooth"
-        });
-
-        // Refresh map when opening map section
-        if (sectionId === "map-section" && window.ecoMap) {
-
-            setTimeout(function () {
-
-                window.ecoMap.invalidateSize();
-
-            }, 300);
-
-        }
-
-    }
-
-}
-
-
-/* ==========================================
-   4. E-WASTE REGISTRATION FORM
-========================================== */
-
-function initializeWasteForm() {
-
-    const wasteForm = document.getElementById("wasteForm");
-
-    if (!wasteForm) {
-
-        console.error("Waste form with ID 'wasteForm' was not found.");
-
+    if (!form || !result) {
+        console.error("Form or result element not found. Check your HTML IDs.");
         return;
-
     }
 
-    wasteForm.addEventListener("submit", function (event) {
+    form.addEventListener("submit", function (event) {
 
         event.preventDefault();
 
-        const wasteTypeElement =
-            document.getElementById("wasteType");
+        // Get values from the form
+        const type = document.getElementById("wasteType").value.trim();
+        const quantity = Number(document.getElementById("quantity").value);
+        const location = document.getElementById("location").value.trim();
 
-        const quantityElement =
-            document.getElementById("quantity");
+        // Clear previous result
+        result.replaceChildren();
 
-        const locationElement =
-            document.getElementById("location");
-
-        const resultBox =
-            document.getElementById("resultBox");
-
-
-        // Check required elements
+        // Validate inputs
         if (
-            !wasteTypeElement ||
-            !quantityElement ||
-            !locationElement ||
-            !resultBox
+            !type ||
+            !location ||
+            location.length > 80 ||
+            !Number.isInteger(quantity) ||
+            quantity < 1 ||
+            quantity > 10000
         ) {
-
-            alert("Some form elements are missing. Please check your HTML IDs.");
-
-            console.error("Required form elements were not found.");
-
+            showMessage("Please enter valid details in all fields.");
             return;
-
         }
-
-
-        // Get input values
-        const wasteType = wasteTypeElement.value.trim();
-
-        const quantity = Number(quantityElement.value);
-
-        const location = locationElement.value.trim();
-
-
-        // Validate waste type
-        if (wasteType === "") {
-
-            alert("Please select an e-waste type.");
-
-            wasteTypeElement.focus();
-
-            return;
-
-        }
-
-
-        // Validate quantity
-        if (
-            quantityElement.value.trim() === "" ||
-            !Number.isFinite(quantity) ||
-            quantity <= 0
-        ) {
-
-            alert("Please enter a valid quantity greater than zero.");
-
-            quantityElement.focus();
-
-            return;
-
-        }
-
-
-        // Validate location
-        if (location === "") {
-
-            alert("Please enter your city or PIN code.");
-
-            locationElement.focus();
-
-            return;
-
-        }
-
 
         // Get disposal recommendation
-        const recommendation =
-            getDisposalGuidance(wasteType);
+        const recommendation = getRecommendation(type);
 
+        // Create result heading
+        const heading = document.createElement("h3");
+        heading.textContent = "Your Disposal Guidance";
+        result.appendChild(heading);
 
-        // Generate Google Maps URL
-        const mapsURL =
-            getMapsSearchURL(location);
+        // Display submitted details
+        addParagraph("E-Waste Type: " + type);
+        addParagraph("Quantity: " + quantity);
+        addParagraph("Location: " + location);
 
+        // Display recommendation
+        addParagraph("Recommended Action: " + recommendation);
 
-        // Display result
-        resultBox.innerHTML = `
-            <div class="alert alert-success mt-4">
+        // Create Google Maps search link
+        const mapsLink = document.createElement("a");
 
-                <h5>
-                    <i class="bi bi-check-circle-fill"></i>
-                    E-Waste Details Submitted Successfully!
-                </h5>
+        const searchQuery =
+            "e-waste collection centres in " + location;
 
-                <hr>
+        mapsLink.href =
+            "https://www.google.com/maps/search/?api=1&query=" +
+            encodeURIComponent(searchQuery);
 
-                <p>
-                    <strong>E-Waste Type:</strong>
-                    ${escapeHTML(wasteType)}
-                </p>
+        mapsLink.target = "_blank";
+        mapsLink.rel = "noopener noreferrer";
+        mapsLink.className = "btn";
+        mapsLink.textContent = "Find Collection Centres";
 
-                <p>
-                    <strong>Quantity:</strong>
-                    ${quantity}
-                </p>
+        result.appendChild(mapsLink);
 
-                <p>
-                    <strong>Location:</strong>
-                    ${escapeHTML(location)}
-                </p>
+        // Show result
+        result.style.display = "block";
 
-                <hr>
-
-                <h6>Recommended Disposal Method</h6>
-
-                <p>${escapeHTML(recommendation)}</p>
-
-                <a href="${mapsURL}"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="btn btn-primary-custom mt-2">
-
-                    <i class="bi bi-geo-alt-fill"></i>
-                    Find Collection Centres
-
-                </a>
-
-            </div>
-        `;
-
-
-        // Search the entered location on the map
-        searchLocationOnMap(location);
-
-
-        // Scroll to result
-        resultBox.scrollIntoView({
+        result.scrollIntoView({
             behavior: "smooth",
             block: "nearest"
         });
 
-
-        console.log("E-waste form processed successfully.");
-
-    });
-
-}
-
-
-/* ==========================================
-   5. DISPOSAL GUIDANCE
-========================================== */
-
-function getDisposalGuidance(type) {
-
-    const wasteType = type.toLowerCase();
-
-
-    if (
-        wasteType.includes("battery")
-    ) {
-
-        return "Keep batteries separate from household waste and take them to an authorised battery collection or recycling point.";
-
-    }
-
-
-    if (
-        wasteType.includes("mobile") ||
-        wasteType.includes("phone")
-    ) {
-
-        return "Remove your personal data and hand over the mobile phone to an authorised e-waste recycler.";
-
-    }
-
-
-    if (
-        wasteType.includes("laptop") ||
-        wasteType.includes("computer")
-    ) {
-
-        return "Back up and erase personal data before handing over the laptop or computer to an authorised recycler.";
-
-    }
-
-
-    if (
-        wasteType.includes("television") ||
-        wasteType.includes("tv")
-    ) {
-
-        return "Do not dismantle the television. Contact an authorised e-waste collection centre for safe recycling.";
-
-    }
-
-
-    if (
-        wasteType.includes("charger") ||
-        wasteType.includes("cable")
-    ) {
-
-        return "Collect electronic cables and chargers separately and send them to an authorised e-waste recycler.";
-
-    }
-
-
-    return "Keep electronic waste separate from household garbage and hand it over to an authorised e-waste recycling centre.";
-
-}
-
-
-/* ==========================================
-   6. GOOGLE MAPS SEARCH
-========================================== */
-
-function getMapsSearchURL(location) {
-
-    const query =
-        "e-waste collection centres in " + location;
-
-    return (
-        "https://www.google.com/maps/search/?api=1&query=" +
-        encodeURIComponent(query)
-    );
-
-}
-
-
-/* ==========================================
-   7. HTML INPUT SAFETY
-========================================== */
-
-function escapeHTML(value) {
-
-    return String(value).replace(/[&<>"']/g, function (character) {
-
-        const characters = {
-
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#039;"
-
-        };
-
-        return characters[character];
+        console.log("Form submitted successfully!");
 
     });
 
-}
 
+    // Display paragraph safely
+    function addParagraph(text) {
 
-/* ==========================================
-   8. INITIALIZE LEAFLET MAP
-========================================== */
+        const paragraph = document.createElement("p");
 
-function initializeMap() {
+        paragraph.textContent = text;
 
-    const mapElement = document.getElementById("map");
-
-    if (!mapElement) {
-
-        console.warn("Map container was not found.");
-
-        return;
+        result.appendChild(paragraph);
 
     }
 
 
-    // Check Leaflet library
-    if (typeof L === "undefined") {
+    // Display validation message
+    function showMessage(message) {
 
-        console.error("Leaflet library is not loaded.");
+        const paragraph = document.createElement("p");
 
-        return;
+        paragraph.textContent = message;
 
-    }
+        result.appendChild(paragraph);
 
-
-    // Default map location: Bengaluru
-    const defaultLatitude = 12.9716;
-
-    const defaultLongitude = 77.5946;
-
-
-    // Create map
-    const map = L.map("map").setView(
-        [defaultLatitude, defaultLongitude],
-        11
-    );
-
-
-    // Add OpenStreetMap tiles
-    L.tileLayer(
-        "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
-        {
-
-            attribution:
-                '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-
-            maxZoom: 19
-
-        }
-    ).addTo(map);
-
-
-    // Save map globally
-    window.ecoMap = map;
-
-
-    // Add default marker
-    window.ecoMarker = L.marker([
-        defaultLatitude,
-        defaultLongitude
-    ]).addTo(map);
-
-
-    window.ecoMarker.bindPopup(
-        "Default map location: Bengaluru"
-    );
-
-
-}
-
-
-/* ==========================================
-   9. SEARCH LOCATION ON MAP
-========================================== */
-
-async function searchLocationOnMap(location) {
-
-    if (!window.ecoMap) {
-
-        console.warn("Map is not initialized.");
-
-        return;
+        result.style.display = "block";
 
     }
 
 
-    const searchQuery = location.trim();
+    // Disposal recommendations
+    function getRecommendation(type) {
 
-    if (!searchQuery) {
+        const wasteType = type.toLowerCase();
 
-        return;
+        if (wasteType.includes("battery")) {
 
-    }
-
-
-    try {
-
-        const url =
-            "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=" +
-            encodeURIComponent(searchQuery);
-
-
-        const response = await fetch(url);
-
-
-        if (!response.ok) {
-
-            throw new Error("Unable to retrieve location.");
+            return "Keep batteries separate and take them to an authorised battery collection or recycling point.";
 
         }
 
+        if (wasteType.includes("mobile")) {
 
-        const data = await response.json();
-
-
-        if (data.length === 0) {
-
-            alert(
-                "Location not found. Please enter a valid city or PIN code."
-            );
-
-            return;
+            return "Remove personal data and hand over the mobile phone to an authorised e-waste recycler.";
 
         }
 
+        if (
+            wasteType.includes("laptop") ||
+            wasteType.includes("computer")
+        ) {
 
-        const latitude = parseFloat(data[0].lat);
-
-        const longitude = parseFloat(data[0].lon);
-
-
-        // Move map to searched location
-        window.ecoMap.setView(
-            [latitude, longitude],
-            13
-        );
-
-
-        // Remove previous marker
-        if (window.ecoMarker) {
-
-            window.ecoMap.removeLayer(window.ecoMarker);
+            return "Erase personal data before handing over the computer to an authorised recycler.";
 
         }
 
+        if (
+            wasteType.includes("charger") ||
+            wasteType.includes("cable")
+        ) {
 
-        // Add new marker
-        window.ecoMarker = L.marker([
-            latitude,
-            longitude
-        ]).addTo(window.ecoMap);
+            return "Collect chargers and cables separately and send them to an authorised e-waste recycler.";
 
+        }
 
-        window.ecoMarker.bindPopup(
-            "Searched location: " + escapeHTML(searchQuery)
-        ).openPopup();
+        if (wasteType.includes("earphone")) {
 
+            return "Keep electronic earphones separate from household waste and hand them over to an authorised recycler.";
 
-    } catch (error) {
+        }
 
-        console.error("Map search error:", error);
-
-        alert(
-            "Unable to load the searched location. Please check your internet connection."
-        );
+        return "Keep electronic waste separate from household garbage and give it to an authorised e-waste recycler.";
 
     }
 
-}
-
-
-/* ==========================================
-   10. END OF ECODROP JAVASCRIPT
-========================================== */
-
-console.log("EcoDrop application script is ready.");
+});
