@@ -1,998 +1,287 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EcoDrop | Smart E-Waste Management</title>
-
-<style>
-:root {
-    --green: #176448;
-    --dark: #123b2d;
-    --mint: #e9f5ec;
-    --light: #f7faf7;
-    --text: #34463b;
-    --muted: #69796f;
-    --white: #ffffff;
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    font-family: "Segoe UI", Arial, sans-serif;
-    color: var(--text);
-    background: var(--light);
-    line-height: 1.7;
-}
-
-header {
-    background: var(--dark);
-    color: white;
-    padding: 17px 7%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 15px;
-}
-
-.logo {
-    font-size: 27px;
-    font-weight: 800;
-    letter-spacing: -1px;
-}
-
-.logo span {
-    color: #a9e6b9;
-}
-
-nav {
-    display: flex;
-    gap: 22px;
-    flex-wrap: wrap;
-}
-
-nav a {
-    color: white;
-    text-decoration: none;
-    font-size: 14px;
-}
-
-nav a:hover {
-    color: #a9e6b9;
-}
-
-.hero {
-    background: linear-gradient(120deg, #d9f0df, #f4faf4);
-    padding: 65px 8%;
-    display: grid;
-    grid-template-columns: 1.2fr 0.8fr;
-    align-items: center;
-    gap: 40px;
-}
-
-.eyebrow {
-    color: var(--green);
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    font-size: 12px;
-    margin-bottom: 15px;
-}
-
-.hero h1 {
-    color: var(--dark);
-    font-size: clamp(36px, 4.5vw, 54px);
-    line-height: 1.15;
-    margin-bottom: 18px;
-}
-
-.hero p {
-    max-width: 550px;
-    color: #506658;
-    margin-bottom: 25px;
-}
-
-.btn {
-    display: inline-block;
-    padding: 12px 21px;
-    background: var(--green);
-    color: white;
-    text-decoration: none;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    font: inherit;
-    font-weight: 600;
-}
-
-.btn:hover {
-    background: var(--dark);
-}
-
-.hero-art {
-    min-height: 270px;
-    border-radius: 22px;
-    background: #c4e7ce;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 25px;
-}
-
-.hero-art .symbol {
-    font-size: 95px;
-}
-
-.hero-art h3 {
-    font-size: 22px;
-    color: var(--dark);
-}
-
-.hero-art p {
-    margin: 7px 0 0;
-    font-size: 14px;
-}
-
-.container {
-    width: min(1080px, 90%);
-    margin: 58px auto;
-}
-
-.section-heading {
-    text-align: center;
-    max-width: 720px;
-    margin: 0 auto 30px;
-}
-
-.section-heading h2 {
-    font-size: 30px;
-    color: var(--dark);
-    line-height: 1.3;
-    margin-bottom: 9px;
-}
-
-.section-heading p {
-    color: var(--muted);
-    font-size: 15px;
-}
-
-.card {
-    background: white;
-    border: 1px solid #e4ebe4;
-    border-radius: 15px;
-    padding: 26px;
-    box-shadow: 0 5px 22px rgba(20, 60, 35, 0.035);
-}
-
-.card h3 {
-    color: var(--dark);
-    font-size: 19px;
-    margin-bottom: 10px;
-}
-
-.problem-grid {
-    display: grid;
-    grid-template-columns: 1.2fr 0.8fr;
-    gap: 20px;
-}
-
-.problem-card {
-    background: #fffaf0;
-    border-color: #f0e5c8;
-}
-
-.highlight-card {
-    background: var(--dark);
-    color: white;
-}
-
-.highlight-card h3 {
-    color: #bcebc8;
-}
-
-.highlight-card p {
-    color: #e1eee5;
-}
-
-.grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
-}
-
-.info-card {
-    background: white;
-    padding: 24px;
-    border: 1px solid #e3ebe4;
-    border-radius: 14px;
-    height: 100%;
-}
-
-.icon-box {
-    width: 49px;
-    height: 49px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--mint);
-    border-radius: 12px;
-    font-size: 25px;
-    margin-bottom: 16px;
-}
-
-.info-card h3 {
-    color: var(--dark);
-    font-size: 18px;
-    margin-bottom: 8px;
-}
-
-.info-card p {
-    color: var(--muted);
-    font-size: 14px;
-}
-
-.tech-list {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 14px;
-}
-
-.tech {
-    padding: 19px 12px;
-    background: #edf6ef;
-    border-radius: 11px;
-    text-align: center;
-}
-
-.tech strong {
-    display: block;
-    color: var(--green);
-    margin-bottom: 5px;
-}
-
-.tech span {
-    color: var(--muted);
-    font-size: 13px;
-}
-
-.workflow {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 18px;
-}
-
-.flow-card {
-    padding: 25px 22px;
-    border-radius: 14px;
-    border: 1px solid #dce8de;
-    background: white;
-}
-
-.flow-label {
-    display: inline-block;
-    background: var(--mint);
-    color: var(--green);
-    border-radius: 20px;
-    padding: 4px 12px;
-    font-size: 12px;
-    font-weight: 700;
-    margin-bottom: 13px;
-}
-
-.flow-card h3 {
-    color: var(--dark);
-    margin-bottom: 8px;
-}
-
-.flow-card p {
-    font-size: 14px;
-    color: var(--muted);
-}
-
-.form-layout {
-    display: grid;
-    grid-template-columns: 0.8fr 1.2fr;
-    gap: 24px;
-    align-items: stretch;
-}
-
-.form-intro {
-    background: var(--dark);
-    color: white;
-    border-radius: 15px;
-    padding: 30px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-}
-
-.form-intro h3 {
-    color: #bcebc8;
-    font-size: 25px;
-    line-height: 1.3;
-    margin-bottom: 15px;
-}
-
-.form-intro p {
-    color: #e0eee4;
-    font-size: 14px;
-}
-
-.big-icon {
-    font-size: 48px;
-    margin-bottom: 18px;
-}
-
-form label {
-    display: block;
-    font-weight: 600;
-    font-size: 14px;
-    margin: 15px 0 7px;
-}
-
-input, select {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #d5e0d6;
-    background: #fcfdfc;
-    border-radius: 8px;
-    font: inherit;
-    color: var(--text);
-}
-
-input:focus, select:focus {
-    outline: 2px solid #a5dcb2;
-    border-color: var(--green);
-}
-
-form button {
-    margin-top: 20px;
-    width: 100%;
-}
-
-#result {
-    display: none;
-    margin-top: 20px;
-    background: #edf8ef;
-    border: 1px solid #c9e5cf;
-    border-radius: 12px;
-    padding: 20px;
-    overflow-wrap: anywhere;
-}
-
-#result h3 {
-    color: var(--green);
-    margin-bottom: 10px;
-}
-
-#result p {
-    margin: 8px 0;
-    font-size: 14px;
-}
-
-#result a {
-    margin-top: 12px;
-    font-size: 14px;
-}
-
-.notice {
-    margin-top: 17px;
-    padding: 14px 18px;
-    border-radius: 9px;
-    background: #f0f4ef;
-    color: var(--muted);
-    font-size: 13px;
-}
-
-.benefit-grid {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 14px;
-}
-
-.benefit {
-    background: white;
-    border: 1px solid #e3ebe4;
-    padding: 19px 15px;
-    border-radius: 12px;
-}
-
-.number {
-    font-size: 23px;
-    font-weight: 800;
-    color: #75a984;
-    margin-bottom: 8px;
-}
-
-.benefit h3 {
-    color: var(--dark);
-    font-size: 16px;
-    margin-bottom: 8px;
-}
-
-.benefit p {
-    color: var(--muted);
-    font-size: 13px;
-}
-
-.source-list {
-    padding-left: 20px;
-}
-
-.source-list li {
-    padding: 5px 0;
-}
-
-.project-box {
-    background: #eaf5ed;
-    padding: 32px;
-    border-radius: 16px;
-    text-align: center;
-}
-
-.project-box h3 {
-    color: var(--dark);
-    font-size: 25px;
-    margin-bottom: 16px;
-}
-
-.project-box p {
-    color: var(--muted);
-    margin: 8px 0;
-}
-
-.project-box a {
-    color: var(--green);
-    font-weight: 700;
-    overflow-wrap: anywhere;
-}
-
-footer {
-    background: var(--dark);
-    color: white;
-    text-align: center;
-    padding: 28px 6%;
-}
-
-footer .logo {
-    margin-bottom: 7px;
-}
-
-footer p {
-    font-size: 13px;
-    color: #dcebe0;
-}
-
-@media (max-width: 850px) {
-    .hero {
-        grid-template-columns: 1fr;
-        padding: 50px 7%;
-    }
-
-    .hero-art {
-        min-height: 220px;
-    }
-
-    .problem-grid,
-    .form-layout {
-        grid-template-columns: 1fr;
-    }
-
-    .grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .tech-list {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .benefit-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-@media (max-width: 560px) {
-    header {
-        padding: 17px 5%;
-    }
-
-    nav {
-        gap: 12px;
-    }
-
-    nav a {
-        font-size: 12px;
-    }
-
-    .container {
-        width: 92%;
-        margin: 42px auto;
-    }
-
-    .grid,
-    .workflow,
-    .benefit-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .section-heading h2 {
-        font-size: 26px;
-    }
-
-    .hero h1 {
-        font-size: 37px;
-    }
-
-    .card, .info-card {
-        padding: 21px;
-    }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="EcoDrop - a smart guide to responsible e-waste disposal and recycling.">
+  <title>EcoDrop | Smart E-Waste Guide</title>
+
+  <!-- Bootstrap and Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- Leaflet map styles -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+  <!-- EcoDrop styles -->
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard" data-section="dashboard">
+        <span class="brand-mark"><i class="bi bi-recycle"></i></span>
+        <span><strong>EcoDrop</strong><small>SMART E-WASTE GUIDE</small></span>
+      </a>
 
-<header>
-    <div class="logo">🌱 Eco<span>Drop</span></div>
-    <nav>
-        <a href="#about">About</a>
-        <a href="#technology">Technology</a>
-        <a href="#workflow">How It Works</a>
-        <a href="#register">Get Started</a>
-    </nav>
-</header>
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <a href="#dashboard" class="nav-link active" data-section="dashboard"><i class="bi bi-grid-1x2-fill"></i><span>Dashboard</span></a>
+        <a href="#register" class="nav-link" data-section="register"><i class="bi bi-plus-square"></i><span>Find Disposal Options</span></a>
+        <a href="#map-section" class="nav-link" data-section="map-section"><i class="bi bi-geo-alt"></i><span>Collection Map</span></a>
+        <a href="#guide" class="nav-link" data-section="guide"><i class="bi bi-book"></i><span>Disposal Guide</span></a>
+        <a href="#benefits" class="nav-link" data-section="benefits"><i class="bi bi-leaf"></i><span>Environmental Benefits</span></a>
+        <a href="#about" class="nav-link" data-section="about"><i class="bi bi-info-circle"></i><span>About EcoDrop</span></a>
+      </nav>
 
-<section class="hero">
-    <div>
-        <div class="eyebrow">A Greener Digital Future</div>
-        <h1>Don't Waste It.<br>Recycle It.</h1>
-        <p>
-            EcoDrop is a proposed digital solution that helps people
-            understand responsible e-waste disposal and search for
-            possible collection facilities in their area.
-        </p>
-        <a href="#register" class="btn">Explore EcoDrop →</a>
-    </div>
+      <div class="sidebar-bottom">
+        <div class="sidebar-tip">
+          <span class="tip-icon"><i class="bi bi-lightbulb"></i></span>
+          <strong>Small actions matter</strong>
+          <p>Keep electronic waste out of regular household bins.</p>
+        </div>
+        <span class="sidebar-version">Student project · BCS508</span>
+      </div>
+    </aside>
 
-    <div class="hero-art">
-        <div class="symbol">♻️</div>
-        <h3>Waste Less. Recover More.</h3>
-        <p>Every electronic item deserves responsible handling.</p>
-    </div>
-</section>
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-button menu-toggle" id="menuToggle" aria-label="Open navigation"><i class="bi bi-list"></i></button>
+          <div>
+            <div class="eyebrow">E-WASTE MANAGEMENT</div>
+            <h1 id="pageTitle">Dashboard</h1>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <span class="status-dot"></span><span class="topbar-status">Awareness prototype</span>
+          <div class="top-avatar"><i class="bi bi-recycle"></i></div>
+        </div>
+      </header>
 
-<main>
-
-<section class="container" id="about">
-    <div class="section-heading">
-        <h2>A Problem Worth Solving</h2>
-        <p>Understanding the environmental challenge behind EcoDrop.</p>
-    </div>
-
-    <div class="problem-grid">
-        <div class="card problem-card">
-            <h3>Improper E-Waste Disposal</h3>
-            <p>
-                Discarded mobile phones, computers, chargers and
-                batteries are forms of electronic waste. Improper
-                handling can contribute to soil and water pollution
-                and cause valuable materials to be lost instead of
-                recovered.
-            </p>
+      <!-- DASHBOARD -->
+      <section class="page-section active" id="dashboard">
+        <div class="welcome-row">
+          <div>
+            <p class="welcome-kicker">WELCOME TO ECODROP</p>
+            <h2>Make your e-waste<br><span>count for a cleaner planet.</span></h2>
+            <p class="welcome-copy">Find responsible disposal guidance, explore your area and learn how to handle old electronics safely.</p>
+            <button class="btn btn-eco" data-go="register"><i class="bi bi-search me-2"></i>Find disposal options <i class="bi bi-arrow-right ms-2"></i></button>
+          </div>
+          <div class="welcome-art" aria-hidden="true">
+            <div class="art-circle circle-one"></div><div class="art-circle circle-two"></div>
+            <i class="bi bi-recycle art-recycle"></i>
+            <div class="floating-chip chip-one"><i class="bi bi-phone"></i></div>
+            <div class="floating-chip chip-two"><i class="bi bi-battery-half"></i></div>
+            <div class="floating-chip chip-three"><i class="bi bi-laptop"></i></div>
+          </div>
         </div>
 
-        <div class="card highlight-card">
-            <h3>Our Proposed Solution</h3>
-            <p>
-                EcoDrop is a student-designed digital guide that lets
-                users enter their e-waste details, receive basic
-                disposal guidance and search for possible collection
-                facilities using their location.
-            </p>
-        </div>
-    </div>
-</section>
-
-<section class="container">
-    <div class="section-heading">
-        <h2>Designed for Responsible Disposal</h2>
-        <p>Simple features that make the proposed solution practical.</p>
-    </div>
-
-    <div class="grid">
-        <div class="info-card">
-            <div class="icon-box">📝</div>
-            <h3>E-Waste Registration</h3>
-            <p>Enter the item type, quantity and your location.</p>
+        <div class="section-heading">
+          <div><span class="eyebrow">QUICK ACCESS</span><h3>What would you like to do?</h3></div>
+          <span class="subtle-text">Choose an action to get started</span>
         </div>
 
-        <div class="info-card">
-            <div class="icon-box">📍</div>
-            <h3>Location Search</h3>
-            <p>Search for possible collection facilities near your area.</p>
+        <div class="row g-3 quick-grid">
+          <div class="col-md-6 col-xl-3">
+            <button class="quick-card w-100" data-go="register">
+              <span class="quick-icon green"><i class="bi bi-clipboard2-check"></i></span>
+              <strong>Find disposal options</strong><small>Enter your e-waste details</small><span class="card-arrow"><i class="bi bi-arrow-up-right"></i></span>
+            </button>
+          </div>
+          <div class="col-md-6 col-xl-3">
+            <button class="quick-card w-100" data-go="map-section">
+              <span class="quick-icon blue"><i class="bi bi-geo-alt"></i></span>
+              <strong>Explore the map</strong><small>Search an area near you</small><span class="card-arrow"><i class="bi bi-arrow-up-right"></i></span>
+            </button>
+          </div>
+          <div class="col-md-6 col-xl-3">
+            <button class="quick-card w-100" data-go="guide">
+              <span class="quick-icon orange"><i class="bi bi-journal-text"></i></span>
+              <strong>Read disposal guide</strong><small>Learn safe handling tips</small><span class="card-arrow"><i class="bi bi-arrow-up-right"></i></span>
+            </button>
+          </div>
+          <div class="col-md-6 col-xl-3">
+            <button class="quick-card w-100" data-go="benefits">
+              <span class="quick-icon purple"><i class="bi bi-globe-asia-australia"></i></span>
+              <strong>Why recycling matters</strong><small>Explore the environmental impact</small><span class="card-arrow"><i class="bi bi-arrow-up-right"></i></span>
+            </button>
+          </div>
         </div>
 
-        <div class="info-card">
-            <div class="icon-box">🌿</div>
-            <h3>Safe Disposal Guidance</h3>
-            <p>Learn about responsible handling and recycling.</p>
+        <div class="row g-3 mt-2">
+          <div class="col-lg-7">
+            <div class="panel h-100">
+              <div class="panel-heading"><div><span class="eyebrow">THE CHALLENGE</span><h3>Why e-waste needs attention</h3></div><span class="panel-icon"><i class="bi bi-exclamation-triangle"></i></span></div>
+              <p class="body-copy">Discarded phones, computers, batteries and appliances can contain materials that require careful handling. When e-waste is dumped, burned or dismantled unsafely, it can harm people and the environment.</p>
+              <div class="mini-points">
+                <div><i class="bi bi-check-circle-fill"></i><span>Keep e-waste separate from regular garbage.</span></div>
+                <div><i class="bi bi-check-circle-fill"></i><span>Use authorised collection and recycling channels.</span></div>
+                <div><i class="bi bi-check-circle-fill"></i><span>Erase personal data before handing over devices.</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div class="panel highlight-panel h-100">
+              <span class="eyebrow">YOUR NEXT STEP</span>
+              <h3>Have an unused electronic item?</h3>
+              <p class="body-copy">Choose its category and enter your city or PIN code to get a disposal recommendation and a Google Maps search.</p>
+              <button class="btn btn-light-eco" data-go="register">Start here <i class="bi bi-arrow-right ms-2"></i></button>
+              <i class="bi bi-box-seam panel-watermark"></i>
+            </div>
+          </div>
         </div>
-    </div>
-</section>
+      </section>
 
-<section class="container" id="technology">
-    <div class="section-heading">
-        <h2>Technology Behind EcoDrop</h2>
-        <p>Affordable technologies suitable for a student prototype.</p>
-    </div>
-
-    <div class="tech-list">
-        <div class="tech">
-            <strong>HTML5</strong>
-            <span>Page structure</span>
-        </div>
-        <div class="tech">
-            <strong>CSS3</strong>
-            <span>Design and layout</span>
-        </div>
-        <div class="tech">
-            <strong>JavaScript</strong>
-            <span>Validation and processing</span>
-        </div>
-        <div class="tech">
-            <strong>Google Maps Search</strong>
-            <span>Location discovery</span>
-        </div>
-    </div>
-
-    <div class="notice">
-        These technologies are affordable and easy to implement.
-        The prototype runs in a browser and requires no database,
-        paid API key or XAMPP server.
-    </div>
-</section>
-
-<section class="container" id="workflow">
-    <div class="section-heading">
-        <h2>How EcoDrop Works</h2>
-        <p>A clear workflow from user information to disposal guidance.</p>
-    </div>
-
-    <div class="workflow">
-        <div class="flow-card">
-            <div class="flow-label">INPUT</div>
-            <h3>Share Details</h3>
-            <p>
-                The user selects an e-waste category, enters the
-                quantity and provides a city or PIN code.
-            </p>
+      <!-- REGISTER / SEARCH -->
+      <section class="page-section" id="register">
+        <div class="page-intro">
+          <span class="eyebrow">DISPOSAL ASSISTANT</span>
+          <h2>Find a better destination for your e-waste</h2>
+          <p>Enter a few details to see a safe-disposal recommendation and search for possible collection facilities.</p>
         </div>
 
-        <div class="flow-card">
-            <div class="flow-label">PROCESSING</div>
-            <h3>Validate and Search</h3>
-            <p>
-                JavaScript validates the information and prepares
-                a location-based search query.
-            </p>
-        </div>
+        <div class="form-layout">
+          <div class="form-promo">
+            <div class="promo-symbol"><i class="bi bi-recycle"></i></div>
+            <span class="promo-tag">RESPONSIBLE DISPOSAL</span>
+            <h3>Your old electronics can make a difference.</h3>
+            <p>Responsible disposal supports material recovery and helps reduce the environmental impact of discarded electronics.</p>
+            <div class="promo-note"><i class="bi bi-shield-check"></i><span>Your entries are processed in this browser. This demonstration does not save or transmit them.</span></div>
+          </div>
 
-        <div class="flow-card">
-            <div class="flow-label">OUTPUT</div>
-            <h3>Receive Guidance</h3>
-            <p>
-                The webpage displays the entered details, safe
-                disposal advice and a collection-centre search link.
-            </p>
-        </div>
-    </div>
-</section>
-
-<!-- INFORMATION AND DATA SOURCES -->
-
-<section class="container" id="data">
-    <div class="section-heading">
-        <h2>Information and Data Sources</h2>
-        <p>The data needed to provide relevant disposal guidance.</p>
-    </div>
-
-    <div class="grid">
-        <div class="info-card">
-            <div class="icon-box">📝</div>
-            <h3>User Input</h3>
-            <p>
-                E-waste type, item quantity and city or PIN code
-                entered directly by the user.
-            </p>
-        </div>
-
-        <div class="info-card">
-            <div class="icon-box">🗺️</div>
-            <h3>Location Search</h3>
-            <p>
-                Google Maps search results can help identify possible
-                collection locations. Results require independent
-                verification.
-            </p>
-        </div>
-
-        <div class="info-card">
-            <div class="icon-box">🏢</div>
-            <h3>Official Sources</h3>
-            <p>
-                <a href="https://cpcb.nic.in/" target="_blank"
-                   rel="noopener noreferrer">CPCB</a>,
-                <a href="https://kspcb.karnataka.gov.in/" target="_blank"
-                   rel="noopener noreferrer">Karnataka State Pollution Control Board</a>
-                and official recycler websites can be consulted to
-                verify facility authorisation.
-            </p>
-        </div>
-    </div>
-
-    <div class="notice">
-        <strong>Prototype limitation:</strong>
-        EcoDrop does not maintain its own verified recycler database
-        or save submitted registrations. It creates a search link
-        using the user's location.
-    </div>
-</section>
-
-<section class="container" id="register">
-    <div class="section-heading">
-        <h2>Find a Better Destination for Your E-Waste</h2>
-        <p>Try the interactive EcoDrop prototype using sample details.</p>
-    </div>
-
-    <div class="form-layout">
-        <div class="form-intro">
-            <div class="big-icon">♻️</div>
-            <h3>Your Old Electronics Can Make a Difference</h3>
-            <p>
-                Responsible disposal supports material recovery
-                and helps reduce the environmental impact of
-                discarded electronics.
-            </p>
-        </div>
-
-        <div class="card">
-            <h3>E-Waste Details</h3>
-
-            <form id="wasteForm">
-                <label for="wasteType">Electronic Waste Type</label>
-                <select id="wasteType" required>
-                    <option value="">Choose a category</option>
-                    <option value="Mobile phone">Mobile Phone</option>
-                    <option value="Charger and cables">Charger and Cables</option>
-                    <option value="Laptop or computer">Laptop / Computer</option>
-                    <option value="Battery">Battery</option>
-                    <option value="Earphones">Earphones</option>
-                    <option value="Other electronics">Other Electronics</option>
+          <div class="panel form-panel">
+            <div class="panel-heading"><div><span class="eyebrow">STEP 1 · ITEM DETAILS</span><h3>E-waste details</h3></div><span class="panel-icon"><i class="bi bi-clipboard-data"></i></span></div>
+            <form id="wasteForm" novalidate>
+              <div class="mb-3">
+                <label class="form-label" for="wasteType">Electronic waste type</label>
+                <select class="form-select" id="wasteType" required>
+                  <option value="">Choose a category</option>
+                  <option value="Mobile phone">Mobile Phone</option>
+                  <option value="Charger and cables">Charger and Cables</option>
+                  <option value="Laptop or computer">Laptop / Computer</option>
+                  <option value="Battery">Battery</option>
+                  <option value="Television">Television</option>
+                  <option value="Earphones">Earphones</option>
+                  <option value="Other electronics">Other Electronics</option>
                 </select>
-
-                <label for="quantity">Number of Items</label>
-                <input
-                    type="number"
-                    id="quantity"
-                    min="1"
-                    max="10000"
-                    step="1"
-                    placeholder="e.g. 2"
-                    required
-                >
-
-                <label for="location">City or PIN Code</label>
-                <input
-                    type="text"
-                    id="location"
-                    maxlength="80"
-                    placeholder="e.g. Bengaluru or 560076"
-                    required
-                >
-
-                <button class="btn" type="submit">
-                    Find Disposal Options →
-                </button>
+              </div>
+              <div class="mb-3">
+                <label class="form-label" for="quantity">Number of items</label>
+                <input class="form-control" type="number" id="quantity" min="1" max="10000" step="1" placeholder="e.g. 2" required>
+              </div>
+              <div class="mb-4">
+                <label class="form-label" for="location">City or PIN code</label>
+                <input class="form-control" type="text" id="location" maxlength="80" placeholder="e.g. Bengaluru or 560076" required>
+                <div class="form-text">Enter a city, locality or PIN code to search the area.</div>
+              </div>
+              <button class="btn btn-eco w-100" type="submit"><i class="bi bi-search me-2"></i>Find Disposal Options <i class="bi bi-arrow-right ms-2"></i></button>
             </form>
-
-            <div id="result" aria-live="polite"></div>
-
-            <p class="notice">
-                Your entries are processed in this browser.
-                This demonstration does not save or transmit them.
-            </p>
+            <div id="result" class="result-box" aria-live="polite"></div>
+          </div>
         </div>
-    </div>
-</section>
+      </section>
 
-<section class="container">
-    <div class="section-heading">
-        <h2>Benefits for Our Environment</h2>
-        <p>Expected benefits of encouraging responsible e-waste disposal.</p>
-    </div>
-
-    <div class="benefit-grid">
-        <div class="benefit">
-            <div class="number">01</div>
-            <h3>Less Pollution</h3>
-            <p>Encourages proper disposal instead of careless dumping.</p>
+      <!-- MAP -->
+      <section class="page-section" id="map-section">
+        <div class="page-intro">
+          <span class="eyebrow">LOCATION EXPLORER</span>
+          <h2>Explore an area on the map</h2>
+          <p>Search for a city or PIN code. The map marks the searched area; it does not verify recycling facilities.</p>
         </div>
-
-        <div class="benefit">
-            <div class="number">02</div>
-            <h3>Cleaner Soil and Water</h3>
-            <p>Supports safer handling of potentially harmful waste.</p>
+        <div class="panel map-panel">
+          <form id="mapSearchForm" class="map-search">
+            <div class="map-search-input"><i class="bi bi-geo-alt"></i><input id="mapLocation" class="form-control" type="text" placeholder="Enter city or PIN code" aria-label="Map location"></div>
+            <button class="btn btn-eco" type="submit">Search area</button>
+          </form>
+          <div id="map" role="application" aria-label="Map showing searched location"></div>
+          <div class="map-disclaimer"><i class="bi bi-info-circle"></i><span>The marker represents the searched location only. Use the Google Maps search to find possible collection centres and independently verify that a facility is authorised before visiting.</span></div>
+          <a id="mapGoogleLink" class="text-link" href="https://www.google.com/maps/search/?api=1&query=e-waste+collection+centres" target="_blank" rel="noopener noreferrer"><i class="bi bi-google me-2"></i>Search e-waste collection centres on Google Maps</a>
         </div>
+      </section>
 
-        <div class="benefit">
-            <div class="number">03</div>
-            <h3>Material Recovery</h3>
-            <p>Encourages recycling and reuse of recoverable materials.</p>
+      <!-- GUIDE -->
+      <section class="page-section" id="guide">
+        <div class="page-intro">
+          <span class="eyebrow">KNOW BEFORE YOU DISPOSE</span>
+          <h2>Simple e-waste disposal guide</h2>
+          <p>Follow these basic precautions before handing over electronic items.</p>
         </div>
-
-        <div class="benefit">
-            <div class="number">04</div>
-            <h3>Better Awareness</h3>
-            <p>Helps people understand responsible e-waste management.</p>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <article class="guide-card"><span class="guide-icon"><i class="bi bi-phone"></i></span><div><h3>Mobile phones</h3><p>Back up important information, sign out of accounts and erase personal data. Remove SIM and memory cards where applicable.</p></div></article>
+          </div>
+          <div class="col-md-6">
+            <article class="guide-card"><span class="guide-icon"><i class="bi bi-laptop"></i></span><div><h3>Laptops and computers</h3><p>Back up files and securely erase personal data. Do not dismantle electronic components yourself unless qualified.</p></div></article>
+          </div>
+          <div class="col-md-6">
+            <article class="guide-card"><span class="guide-icon"><i class="bi bi-battery-half"></i></span><div><h3>Batteries</h3><p>Keep batteries separate from household waste. Do not burn, puncture, crush or expose them to heat.</p></div></article>
+          </div>
+          <div class="col-md-6">
+            <article class="guide-card"><span class="guide-icon"><i class="bi bi-plug"></i></span><div><h3>Chargers and cables</h3><p>Collect unwanted chargers and cables separately and hand them over to an appropriate authorised collection or recycling channel.</p></div></article>
+          </div>
         </div>
+        <div class="notice-panel mt-3"><i class="bi bi-shield-check"></i><div><strong>Choose authorised channels</strong><p>Check the recycler or collection facility's authorisation and accepted items before handing over e-waste. Do not rely on an unverified map listing alone.</p><a href="https://cpcb.nic.in/" target="_blank" rel="noopener noreferrer">Visit CPCB website <i class="bi bi-box-arrow-up-right"></i></a></div></div>
+      </section>
 
-        <div class="benefit">
-            <div class="number">05</div>
-            <h3>Convenient Search</h3>
-            <p>Makes possible collection facilities easier to discover.</p>
+      <!-- BENEFITS -->
+      <section class="page-section" id="benefits">
+        <div class="page-intro">
+          <span class="eyebrow">A BETTER WAY FORWARD</span>
+          <h2>Environmental benefits</h2>
+          <p>Responsible e-waste management can support a cleaner and more resource-efficient environment.</p>
         </div>
-    </div>
-</section>
+        <div class="benefit-grid">
+          <article class="benefit-card"><span class="benefit-number">01</span><span class="benefit-icon green"><i class="bi bi-droplet"></i></span><h3>Less pollution</h3><p>Encourages safer handling instead of careless dumping or burning of electronic waste.</p></article>
+          <article class="benefit-card"><span class="benefit-number">02</span><span class="benefit-icon blue"><i class="bi bi-water"></i></span><h3>Soil and water protection</h3><p>Supports appropriate treatment that helps reduce the risk of harmful substances entering the environment.</p></article>
+          <article class="benefit-card"><span class="benefit-number">03</span><span class="benefit-icon orange"><i class="bi bi-boxes"></i></span><h3>Material recovery</h3><p>Promotes recovery and recycling of useful materials from discarded electronics.</p></article>
+          <article class="benefit-card"><span class="benefit-number">04</span><span class="benefit-icon purple"><i class="bi bi-megaphone"></i></span><h3>Better awareness</h3><p>Helps people understand the importance of separating and responsibly disposing of e-waste.</p></article>
+          <article class="benefit-card"><span class="benefit-number">05</span><span class="benefit-icon teal"><i class="bi bi-geo"></i></span><h3>Easier discovery</h3><p>Provides a simple way to search for possible collection facilities by location.</p></article>
+          <article class="benefit-card"><span class="benefit-number">06</span><span class="benefit-icon pink"><i class="bi bi-arrow-repeat"></i></span><h3>Circular use of resources</h3><p>Encourages reuse and recycling, helping reduce the need for some new raw materials.</p></article>
+        </div>
+      </section>
 
-<!-- ABOUT THIS STUDENT PROJECT -->
+      <!-- ABOUT -->
+      <section class="page-section" id="about">
+        <div class="page-intro">
+          <span class="eyebrow">PROJECT INFORMATION</span>
+          <h2>About EcoDrop</h2>
+          <p>A student-built digital prototype that encourages responsible e-waste disposal.</p>
+        </div>
+        <div class="panel about-panel">
+          <div class="about-logo"><i class="bi bi-recycle"></i></div>
+          <h3>EcoDrop – Smart E-Waste Collection Guide</h3>
+          <p>EcoDrop addresses the environmental problem of improper e-waste disposal. It provides a simple interface where users can select an e-waste category, enter a quantity and location, view general disposal guidance, and search for possible collection centres through Google Maps.</p>
+          <div class="about-details">
+            <div><span>Subject</span><strong>Environmental Studies and E-Waste Management</strong></div>
+            <div><span>Subject code</span><strong>BCS508</strong></div>
+            <div><span>Technologies</span><strong>HTML5, CSS3, JavaScript, Bootstrap 5, Leaflet</strong></div>
+            <div><span>Map data</span><strong>OpenStreetMap; location search via Nominatim</strong></div>
+          </div>
+          <div class="notice-panel"><i class="bi bi-info-circle"></i><div><strong>Prototype limitations</strong><p>This is a front-end demonstration. It does not store registrations, book collections, or maintain a verified recycler database. Google Maps search results and facility authorisation must be checked by the user.</p></div></div>
+          <div class="about-links">
+            <a class="btn btn-eco" href="https://aishwarya-ml204.github.io/ewaste-smart-system/" target="_blank" rel="noopener noreferrer">Published project <i class="bi bi-box-arrow-up-right ms-2"></i></a>
+            <a class="btn btn-outline-eco" href="https://github.com/aishwarya-ml204/ewaste-smart-system" target="_blank" rel="noopener noreferrer">GitHub repository <i class="bi bi-github ms-2"></i></a>
+            <a class="btn btn-outline-eco" href="https://kspcb.karnataka.gov.in/" target="_blank" rel="noopener noreferrer">KSPCB <i class="bi bi-box-arrow-up-right ms-2"></i></a>
+          </div>
+        </div>
+      </section>
 
-<section class="container" id="project">
-    <div class="project-box">
-        <h3>About This Student Project</h3>
+      <footer class="app-footer"><span>© EcoDrop · Smart E-Waste Collection Guide</span><span>Small actions. Cleaner Earth.</span></footer>
+    </main>
+  </div>
 
-        <p>
-            <strong>Project:</strong>
-            EcoDrop – Smart E-Waste Collection Guide
-        </p>
+  <!-- Mobile bottom navigation -->
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <a href="#dashboard" class="mobile-link active" data-section="dashboard"><i class="bi bi-grid-1x2"></i><span>Home</span></a>
+    <a href="#register" class="mobile-link" data-section="register"><i class="bi bi-search"></i><span>Search</span></a>
+    <a href="#map-section" class="mobile-link" data-section="map-section"><i class="bi bi-geo-alt"></i><span>Map</span></a>
+    <a href="#guide" class="mobile-link" data-section="guide"><i class="bi bi-book"></i><span>Guide</span></a>
+    <a href="#about" class="mobile-link" data-section="about"><i class="bi bi-info-circle"></i><span>About</span></a>
+  </nav>
 
-        <p>
-            <strong>Subject:</strong>
-            Environmental Studies and E-Waste Management
-        </p>
-
-        <p><strong>Subject Code:</strong> BCS508</p>
-
-        <p>
-            <strong>Prototype:</strong>
-            HTML, CSS and JavaScript webpage
-        </p>
-
-        <p style="margin-top:18px;">
-            <strong>Published Project Link:</strong>
-        </p>
-
-        <p>
-            <a href="https://aishwarya-ml204.github.io/ewaste-smart-system/"
-               target="_blank"
-               rel="noopener noreferrer">
-                Open EcoDrop Website
-            </a>
-        </p>
-
-        <p style="margin-top:14px;">
-            <strong>Source Code Repository:</strong>
-        </p>
-
-        <p>
-            <a href="https://github.com/aishwarya-ml204/ewaste-smart-system"
-               target="_blank"
-               rel="noopener noreferrer">
-                View Project on GitHub
-            </a>
-        </p>
-
-    </div>
-</section>
-
-</main>
-
-<footer>
-    <div class="logo">🌱 Eco<span>Drop</span></div>
-    <p>Small Actions. Cleaner Earth.</p>
-    <p>Environmental Studies and E-Waste Management · BCS508</p>
-</footer>
-
-<script>
-const form = document.getElementById("wasteForm");
-const result = document.getElementById("result");
-
-form.addEventListener("submit", function(event) {
-    event.preventDefault();
-
-    const type = document.getElementById("wasteType").value;
-    const quantity = Number(document.getElementById("quantity").value);
-    const location = document.getElementById("location").value.trim();
-
-    result.replaceChildren();
-
-    if (
-        !type ||
-        !location ||
-        location.length > 80 ||
-        !Number.isInteger(quantity) ||
-        quantity < 1 ||
-        quantity > 10000
-    ) {
-        const error = document.createElement("p");
-        error.textContent = "Please enter valid details in all fields.";
-        result.appendChild(error);
-        result.style.display = "block";
-        return;
-    }
-
-    function addParagraph(text) {
-        const p = document.createElement("p");
-        p.textContent = text;
-        result.appendChild(p);
-    }
-
-    const heading = document.createElement("h3");
-    heading.textContent = "Your Disposal Guidance";
-    result.appendChild(heading);
-
-    addParagraph("E-waste category: " + type);
-    addParagraph("Quantity: " + quantity + " item(s)");
-    addParagraph("Location: " + location);
-
-    addParagraph(
-        "Recommended action: Contact an appropriate collection " +
-        "facility or authorised recycler before visiting."
-    );
-
-    addParagraph(
-        "Safety advice: Do not burn or puncture batteries. " +
-        "Back up and erase personal data from electronic devices " +
-        "before handing them over."
-    );
-
-    const query = encodeURIComponent(
-        "e-waste collection centre near " + location
-    );
-
-    const link = document.createElement("a");
-    link.href =
-        "https://www.google.com/maps/search/?api=1&query=" + query;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.className = "btn";
-    link.textContent = "Search on Google Maps";
-
-    result.appendChild(link);
-
-    addParagraph(
-        "Please verify that the selected facility is authorised " +
-        "and accepts your type of waste. Search results are not " +
-        "independently verified by this prototype."
-    );
-
-    result.style.display = "block";
-    result.scrollIntoView({
-        behavior: "smooth",
-        block: "nearest"
-    });
-});
-</script>
+  <!-- Load Leaflet before app JavaScript -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
