@@ -312,4 +312,3 @@ async function searchLocationOnMap(city) {
         );
     }
 }
-
